@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>سكرو</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#f6ecd2;font:600 15px 'Baloo Bhaijaan 2',sans-serif;text-align:center;background:#123f3c}
+#app{max-width:520px;margin:auto;padding:12px 10px 28px}
+h1{font:400 88px/1.1 Lalezar,sans-serif;color:#f2b31b;margin:6px;text-shadow:5px 5px 0 #1d1a16}
+h2,h3{font:400 25px Lalezar,sans-serif;margin:8px}
+button,input,textarea{font:700 17px 'Baloo Bhaijaan 2',sans-serif;border:2px solid #1d1a16;border-radius:8px;padding:8px 18px;margin:5px;color:#1d1a16}
+button{background:#f2b31b;box-shadow:3px 4px 0 #1d1a16;cursor:pointer}button:active{translate:3px 4px;box-shadow:none}
+button.alt,input,textarea{background:#f6ecd2}button.red{background:#d7372f;color:#fff}input,textarea{width:92%;text-align:center}
+.panel{background:#f6ecd2;color:#1d1a16;border:2px solid #1d1a16;border-radius:12px;box-shadow:6px 7px 0 #1d1a16;padding:12px;margin:22px 4px;rotate:-.6deg}.panel+.panel{rotate:.7deg}
+.top{display:flex;justify-content:space-between}
+.box{padding:8px 4px;margin:8px 0;border-radius:10px;border:2px dashed #f6ecd233}.box.on{border:2px solid #f2b31b;background:#0003}
+.name{display:flex;justify-content:center;gap:8px;margin-bottom:8px}.chip{background:#f6ecd2;color:#1d1a16;border-radius:4px;padding:0 8px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px}
+.table{gap:26px;padding:14px;margin:14px 0;background:#a8572a repeating-linear-gradient(93deg,#0000 0 13px,#0000001f 13px 16px);border:2px solid #1d1a16;border-radius:14px;box-shadow:0 7px 0 #1d1a16}
+.c{width:68px;height:100px;margin:0 0 5px;padding:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #1d1a16;border-radius:9px;background:#f6ecd2;box-shadow:2px 4px 0 #1d1a16;color:var(--k);font-family:Lalezar,sans-serif;line-height:1;transition:rotate .15s,translate .15s}
+.c:before{content:"";position:absolute;inset:4px;border:3px solid var(--k);border-radius:5px}
+.c:nth-child(odd){rotate:-2deg}.c:nth-child(even){rotate:1.5deg}
+.c b{direction:ltr;unicode-bidi:plaintext;font-weight:400;max-width:46px}.c i,.c em{position:absolute;font-style:normal;font-size:14px;top:8px;right:10px}
+.c i+i{top:auto;right:auto;bottom:8px;left:10px;rotate:180deg}.c em{left:10px;right:auto}
+.c small{position:absolute;bottom:9px;width:100%;font-size:9px}
+.back{background:#d7372f conic-gradient(from 45deg,#1d4e89 25%,#0000 0 50%,#f2b31b 0 75%,#0000 0) 0 0/22px 22px}.back:before{border-color:#f6ecd2}
+.back b{position:relative;background:#f6ecd2;color:#d7372f;border:2px solid #1d1a16;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;font-size:17px}
+.sel{translate:0 -12px;outline:3px solid #fff}
+.msg{background:#f6ecd2;color:#1d1a16;border-radius:6px;padding:6px;margin:8px 0;box-shadow:3px 4px 0 #1d1a16}
+.fan{display:flex;justify-content:center;direction:ltr;margin-top:20px}.fan .c{margin:0 -6px;pointer-events:none;animation:sway 2.6s ease-in-out infinite alternate}.fan .c:nth-child(2){animation-delay:-1.3s;translate:0 -12px}
+.deal{animation:deal .45s backwards cubic-bezier(.2,.8,.3,1.2)}.flip{animation:flip .4s}.drop{animation:drop .35s cubic-bezier(.2,.8,.3,1.4)}
+.shout{position:fixed;inset:38% 0 auto;font:400 90px Lalezar;background:#d7372f;border-block:6px solid #f2b31b;pointer-events:none;animation:shout 1.8s forwards;z-index:9}
+.bit{position:fixed;top:-20px;width:11px;height:16px;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes sway{from{rotate:-9deg}to{rotate:7deg}}@keyframes deal{from{translate:0 -260px;rotate:200deg;opacity:0}}
+@keyframes flip{from{transform:rotateY(90deg)}}@keyframes drop{from{translate:0 -60px;scale:1.4;rotate:25deg}}
+@keyframes shout{0%{translate:100% 0}15%,80%{translate:0}100%{translate:-100% 0}}@keyframes fall{to{translate:30px 105vh;rotate:720deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head><body><div id="app"></div>
+<script src="engine.js"></script>
+<script>
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let V,mode,me=0,unlocked=-1,names={},ws,seen={};
+const ICON={own:'◉',other:'◎',swap:'⇄',give:'↷',all:'✺',basra:'✕',see:'◈'};
+function face(k,attr='',cls=''){
+ if(!k||k==='?')return`<button class="c back ${cls}" ${attr}><b>سكرو</b></button>`;
+ const [v,l,col,,cmd]=K[k],icon=k==='g'||k==='r'?'✛':k==='m'?'★':k==='p'?'‼':ICON[cmd]||'';
+ const note=cmd==='own'?'بص في ورقك':cmd==='other'?'بص برّه':'';
+ return`<button class="c ${cls}" style="--k:${col}" ${attr}><i>${v}</i><i>${v}</i><em>${icon}</em><b style="font-size:${l.length>4?16:l.length>3?20:36}px">${l}</b><small>${note}</small></button>`;
+}
+const btn=(a,t,c='')=>`<button class="${c}" onclick="go('${a}')">${t}</button>`;
+function draw(){
+ const v=V,my=v.me,turn=v.turn===my&&v.phase==='play';
+ let h=`<div class="top"><b>جولة ${v.round}/${ROUNDS}</b>${mode==='net'?'<span>كود الروم: '+esc(names.code)+'</span>':''}</div><div class="msg">${esc(v.msg)}</div>`;
+ const order=v.players.map((_,i)=>(my+1+i)%v.players.length);
+ for(const pl of order){const p=v.players[pl];
+  h+=`<div class="box ${v.turn===pl&&v.phase==='play'?'on':''}"><div class="name">${v.turn===pl&&v.phase==='play'?'':''}${esc(p.name)}${pl===my?' (انت)':''}${v.caller===pl?'':''}<span class="chip">${p.total} نقطة${v.phase==='end'?' (+'+p.add+')':''}</span></div><div class="row">${p.h.map((k,i)=>face(k,`onclick="go('card',${pl},${i})"`,pl===my&&v.sel===i?'sel':'')).join('')}</div></div>`;
+  if(pl===order[order.length-2]||order.length<2){
+   h+=`<div class="row table"><div>${face(null,`onclick="go('draw')"`)}<div>السحب (${v.left})</div></div><div>${v.top?face(v.top,`onclick="go('take')"`):''}<div>الأرض</div></div>${v.held?`<div>${face(v.held)}<div>المسحوبة</div></div>`:''}</div>`;
+  }
+ }
+ if(v.phase==='peek')h+=v.ready?'<p>مستنيين الباقيين…</p>':'<p>احفظ الورقتين المكشوفين</p>'+btn('ready','حفظتهم');
+ else if(v.phase==='end'){
+  if(v.round===ROUNDS){const low=Math.min(...v.players.map(p=>p.total));h+=`<h2>الكسبان: ${v.players.filter(p=>p.total===low).map(p=>esc(p.name)).join(' و ')}</h2>`}
+  h+=btn('next',v.round<ROUNDS?'الجولة اللي بعدها':'لعبة جديدة');
+ }else if(turn){
+  if(v.held)h+=`<p>دوس على ورقة من ورقك تبدلها${v.from==='deck'?' أو ارميها':''}</p>`+(v.from==='deck'?btn('toss','ارمي المسحوبة'):'');
+  else if(v.cmd)h+=`<p>${HELP[v.cmd]}</p>`+(v.shown?btn('done','تمام، خلصت'):btn('skip','فوّت','alt'));
+  else h+=`<p>${v.match?'دوس على الورقة اللي زي ورقة الأرض':'دورك: اسحب، أو خد ورقة الأرض'}</p>`+btn('match',v.match?'إلغاء البصرة':'بصّر','alt')+(v.canScrew?btn('screw','سكرو!','red'):'');
+ }else h+=`<p>دور ${esc(v.players[v.turn].name)}</p>`;
+ app.innerHTML=h;
+}
+const logo=()=>`<div class="fan">${['m','kd','g'].map((k,i)=>face(k,'tabindex="-1"').replace('style="',`style="--r:${(i-1)*14}deg;`)).join('')}</div><h1>سكرو</h1>`;
+function home(){
+ app.innerHTML=`${logo()}<div class="panel"><h3>تليفون واحد</h3><textarea id="ns" rows="4" placeholder="اسم كل لاعب في سطر (من 2 لـ 6)">لاعب 1\nلاعب 2</textarea><button onclick="local()">ابدأ اللعب</button></div>
+ <div class="panel"><h3>أونلاين بكود الروم</h3><input id="nm" placeholder="اسمك" maxlength="12"><button onclick="create()">اعمل روم</button><input id="cd" placeholder="كود الروم" inputmode="numeric"><button class="alt" onclick="join()">ادخل الروم</button></div>`;
+}
+
+// animate only what changed since the last render
+function paint(){
+ draw();
+ const fresh=seen.round!==V.round,all=[...app.querySelectorAll('.box .c')];
+ const now=all.map(e=>e.innerHTML);
+ all.forEach((e,n)=>{if(fresh){e.classList.add('deal');e.style.animationDelay=n*70+'ms'}else if(seen.cards[n]!==now[n])e.classList.add('flip')});
+ const top=app.querySelector('.table>div:nth-child(2) .c');if(top&&seen.top!==V.top)top.classList.add('drop');
+ const add=(cls,text,css)=>{const d=document.createElement('div');d.className=cls;d.textContent=text;d.style.cssText=css;document.body.append(d);setTimeout(()=>d.remove(),2800)};
+ if(V.caller!==null&&seen.caller===null){add('shout','سكرو!','');navigator.vibrate?.(200)}
+ if(V.phase==='end'&&seen.phase!=='end')for(let n=0;n<50;n++)add('bit','',`left:${Math.random()*100}%;background:${['#d7372f','#f2b31b','#f6ecd2','#1d4e89'][n%4]};animation-delay:${Math.random()}s`);
+ seen={round:V.round,cards:now,top:V.top,caller:V.caller,phase:V.phase};
+}
+function refresh(){
+ const S=get(),who=S.phase==='peek'?S.players.findIndex(p=>!p.ready):S.turn;
+ if(S.phase!=='end'&&unlocked!==who){app.innerHTML=`${logo()}<div class="msg">${esc(S.msg)}</div><h2>ادّي الموبايل لـ ${esc(S.players[who].name)}</h2><button onclick="unlocked=${who};refresh()">اعرض ورقي</button>`;return}
+ me=S.phase==='end'?S.turn:who;V=view(me);paint();
+}
+const get=()=>S;
+function go(a,pl,i){
+ if(mode==='net')return ws.send(JSON.stringify({t:'act',a,pl,i}));
+ act(me,a,pl,i);refresh();
+}
+function local(){
+ const n=$('ns').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
+ if(n.length<2)return alert('لازم لاعبين على الأقل');
+ mode='local';unlocked=-1;seen={};newGame(n);refresh();
+}
+function connect(first){
+ ws=new WebSocket(location.origin.replace('http','ws'));
+ ws.onopen=()=>ws.send(JSON.stringify(first));
+ ws.onmessage=e=>{const d=JSON.parse(e.data);
+  if(d.error){alert(d.error);mode='';ws.close();return home()}
+  mode='net';names={code:d.code};
+  if(d.view){V=d.view;return paint()}
+  app.innerHTML=`<h1>${d.code}</h1><p>ابعت الكود لصحابك</p><div class="panel">${d.lobby.map(esc).join('<br>')}</div>`+(d.owner?`<button onclick="ws.send('{&quot;t&quot;:&quot;start&quot;}')">ابدأ اللعب</button>`:'<p>مستنيين صاحب الروم…</p>');
+  first={t:'join',code:d.code,name:d.you};
+ };
+ ws.onclose=()=>{if(mode==='net')setTimeout(()=>connect(first),1500)};
+}
+const myName=()=>$('nm').value.trim()||'لاعب';
+const create=()=>connect({t:'create',name:myName()});
+const join=()=>connect({t:'join',name:myName(),code:$('cd').value.trim()});
+home();
+</script></body></html>
