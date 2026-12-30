@@ -47,7 +47,8 @@ function card(p,pl,i){
  const mine=pl===p,c=S.cmd;
  if(S.held){if(!mine)return;S.pile.push(Q.h[i]);Q.h[i]=S.held;S.msg=P.name+' بدّل ورقة';return end()}
  if(S.match&&mine){
-  if(Q.h[i]===S.pile[S.pile.length-1]||K[Q.h[i]][1]===K[S.pile[S.pile.length-1]]?.[1]){S.pile.push(Q.h.splice(i,1)[0]);S.msg=P.name+' بصّر صح ✅'}
+  const top=S.pile[S.pile.length-1];
+  if(Q.h[i]===top||(Q.h[i]==='r'&&top==='g')){S.pile.push(Q.h.splice(i,1)[0]);S.msg=P.name+' بصّر صح ✅'}
   else{if(S.pile.length)Q.h.push(S.pile.pop());S.msg=P.name+' بصّر غلط وشال ورقة الأرض ❌'}
   return end();
  }

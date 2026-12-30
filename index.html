@@ -20,10 +20,10 @@ button.alt,input,textarea{background:#f6ecd2}button.red{background:#d7372f;color
 .c{width:68px;height:100px;margin:0 0 5px;padding:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #1d1a16;border-radius:9px;background:#f6ecd2;box-shadow:2px 4px 0 #1d1a16;color:var(--k);font-family:Lalezar,sans-serif;line-height:1;transition:rotate .15s,translate .15s}
 .c:before{content:"";position:absolute;inset:4px;border:3px solid var(--k);border-radius:5px}
 .c:nth-child(odd){rotate:-2deg}.c:nth-child(even){rotate:1.5deg}
-.c b{direction:ltr;unicode-bidi:plaintext;font-weight:400;max-width:46px}.c i,.c em{position:absolute;font-style:normal;font-size:14px;top:8px;right:10px}
+.c i{direction:ltr}.c b{direction:ltr;unicode-bidi:plaintext;font-weight:400;max-width:46px}.c i,.c em{position:absolute;font-style:normal;font-size:14px;top:8px;right:10px}
 .c i+i{top:auto;right:auto;bottom:8px;left:10px;rotate:180deg}.c em{left:10px;right:auto}
 .c small{position:absolute;bottom:9px;width:100%;font-size:9px}
-.back{background:#d7372f conic-gradient(from 45deg,#1d4e89 25%,#0000 0 50%,#f2b31b 0 75%,#0000 0) 0 0/22px 22px}.back:before{border-color:#f6ecd2}
+.back{background:var(--back,#d7372f conic-gradient(from 45deg,#1d4e89 25%,#0000 0 50%,#f2b31b 0 75%,#0000 0) 0 0/22px 22px)}.back:before{border-color:#f6ecd2}
 .back b{position:relative;background:#f6ecd2;color:#d7372f;border:2px solid #1d1a16;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;font-size:17px}
 .sel{translate:0 -12px;outline:3px solid #fff}
 .msg{background:#f6ecd2;color:#1d1a16;border-radius:6px;padding:6px;margin:8px 0;box-shadow:3px 4px 0 #1d1a16}
@@ -34,20 +34,125 @@ button.alt,input,textarea{background:#f6ecd2}button.red{background:#d7372f;color
 @keyframes sway{from{rotate:-9deg}to{rotate:7deg}}@keyframes deal{from{translate:0 -260px;rotate:200deg;opacity:0}}
 @keyframes flip{from{transform:rotateY(90deg)}}@keyframes drop{from{translate:0 -60px;scale:1.4;rotate:25deg}}
 @keyframes shout{0%{translate:100% 0}15%,80%{translate:0}100%{translate:-100% 0}}@keyframes fall{to{translate:30px 105vh;rotate:720deg}}
+#app{padding-bottom:90px}
+.me{display:flex;justify-content:space-between;align-items:center;background:#0004;border:2px solid #1d1a16;border-radius:40px;padding:4px 14px}.me b{font-size:20px}.av{font-size:30px}
+.nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:center;background:#0d2c2a;border-top:3px solid #f2b31b;padding:4px}.nav button{flex:1;max-width:220px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid button{margin:0;min-height:96px;padding:6px;background:#f6ecd2;font-size:14px}.grid .pick{background:#7ed6a5}.grid span{display:block;font-size:44px}.grid u{display:block;width:44px;height:60px;margin:auto;border:2px solid #1d1a16;border-radius:7px}
+body{background:radial-gradient(circle at 15% 12%,#ffcf5a33 0 40px,#0000 140px),radial-gradient(circle at 90% 38%,#ff6b4a33 0 30px,#0000 160px),radial-gradient(ellipse at 50% 0,#1f7a6d,#0c3a3a 45%,#061a22) fixed}
+h1{background:linear-gradient(#fff6c8,#ffc22e 45%,#e2701a);-webkit-background-clip:text;background-clip:text;color:#0000;text-shadow:none;filter:drop-shadow(0 4px 0 #6b210f) drop-shadow(0 12px 14px #000a);font-size:104px}
+button{background:linear-gradient(#ffe27a,#f5b118 55%,#e08a0a);border:0;border-radius:14px;box-shadow:inset 0 2px 0 #fff9,inset 0 -3px 0 #0003,0 5px 0 #8a4a06,0 10px 16px #0007}
+button:active{translate:0 4px;box-shadow:inset 0 2px 0 #fff9,0 1px 0 #8a4a06}
+button.alt{background:linear-gradient(#fffaf0,#e9dcb8);box-shadow:inset 0 2px 0 #fff,0 5px 0 #8f7c4c,0 10px 16px #0007}
+button.red{background:linear-gradient(#ff7a62,#d7372f 55%,#a81f22);box-shadow:inset 0 2px 0 #fff6,0 5px 0 #5e0f12,0 10px 16px #0007}
+input,textarea{background:#fffaf0;border:0;box-shadow:inset 0 3px 8px #0004}
+.panel,.panel+.panel{rotate:none;color:#fff3d6;background:linear-gradient(160deg,#1d6b62ee,#0d3b40ee);border:2px solid #f2c14e;border-radius:22px;box-shadow:inset 0 0 0 4px #0003,inset 0 2px 14px #fff2,0 14px 28px #0008}
+.me,.msg{background:linear-gradient(#fffaf0,#efe0b9);color:#2a1c10;border:2px solid #f2c14e;box-shadow:0 6px 14px #0007}.msg{border-radius:30px}
+.box{border:1px solid #ffffff1f;background:linear-gradient(#ffffff14,#0000002e);border-radius:22px}.box.on{border:2px solid #ffd65c;box-shadow:0 0 22px #ffc22e88,inset 0 0 24px #ffc22e33}
+.table{border-radius:50%/42%;padding:22px 14px;border:11px solid #8a4a22;background:radial-gradient(ellipse,#2fa878,#146248 60%,#0a3d30);box-shadow:inset 0 0 26px #000b,0 0 0 3px #e0a558,0 14px 0 #4a2410,0 26px 34px #000a}
+.c{border:0;border-radius:11px;background:linear-gradient(150deg,#fff 0,#fbf1d6 55%,#e6d3a4);box-shadow:0 1px 0 #c9b47c,0 4px 0 #8f7c4c,0 10px 14px #0009}
+.c:before{border-width:2px;box-shadow:inset 0 0 14px color-mix(in srgb,var(--k) 30%,#0000),0 0 0 2px #f2c14e88}
+.c b{text-shadow:0 2px 0 #fff,0 4px 5px #0004;max-width:none}
+.c small{bottom:24px}
+.back{background:linear-gradient(135deg,#fff5,#0000 40%,#0005),var(--back,#d7372f conic-gradient(from 45deg,#1d4e89 25%,#0000 0 50%,#f2b31b 0 75%,#0000 0) 0 0/22px 22px)}.back:before{border-color:#ffe6a3}
+.back b{background:radial-gradient(#fffaf0,#f0d993);box-shadow:0 0 0 3px #f2c14e,0 4px 8px #0008;border:0}
+.nav{background:linear-gradient(#14504b,#071f24);box-shadow:0 -8px 20px #0008}
+.grid button{color:#2a1c10}.grid .pick{background:linear-gradient(#c8ffdd,#4ecb8a)}
+h1{transform:perspective(400px) rotateX(18deg);filter:drop-shadow(0 1px 0 #b34d12) drop-shadow(0 2px 0 #a3430f) drop-shadow(0 2px 0 #8a360c) drop-shadow(0 3px 0 #722a09) drop-shadow(0 3px 0 #561d06) drop-shadow(0 16px 10px #000b)}
+.table{position:relative;transform-style:preserve-3d;transform:perspective(650px) rotateX(calc(40deg + var(--rx,0deg))) rotateY(var(--ry,0deg));transition:transform .12s;margin:-12px 14px 4px;padding:40px 10px 30px;box-shadow:inset 0 0 34px #000c,0 0 0 4px #f0bd6e,0 8px 0 4px #7a3c18,0 16px 0 4px #5f2c10,0 24px 0 4px #3f1c09,0 60px 40px #000c}
+.table>div{transform-style:preserve-3d;text-shadow:0 2px 3px #000}
+.table .c{transform:translateZ(34px) rotateX(-22deg);box-shadow:1px 1px 0 #d9c48d,2px 2px 0 #b9a267,3px 3px 0 #d9c48d,4px 4px 0 #b9a267,5px 5px 0 #d9c48d,6px 6px 0 #8f7c4c,10px 30px 18px #000b}
+.box{transform-style:preserve-3d;transform:perspective(600px) rotateX(16deg);box-shadow:0 7px 0 #04191c,0 18px 22px #000a;background:linear-gradient(#2a7268,#0e3b40)}
+.box.on{box-shadow:0 7px 0 #a8740f,0 0 26px #ffc22eaa,0 18px 22px #000a}
+.box .c{transform:translateZ(22px) rotateX(-10deg);box-shadow:0 2px 0 #d9c48d,0 4px 0 #b9a267,0 6px 0 #8f7c4c,0 18px 14px #000b}
+.box .c:active,.table .c:active{transform:translateZ(60px) scale(1.08)}
+.c:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#fff0 30%,#fff4 46%,#fff0 60%);box-shadow:inset 2px 2px 2px #fff,inset -3px -3px 5px #0005}
+.av,.name>span:first-child,.grid span{filter:drop-shadow(0 3px 0 #0007) drop-shadow(0 6px 6px #0008)}
+button:not(.c){box-shadow:inset 0 3px 1px #fff9,inset 0 -5px 4px #0004,0 8px 0 #6e3a04,0 16px 18px #000a}
+button.alt:not(.c){box-shadow:inset 0 3px 1px #fff,inset 0 -5px 4px #0002,0 8px 0 #7d6a3c,0 16px 18px #000a}
+button.red:not(.c){box-shadow:inset 0 3px 1px #fff6,inset 0 -5px 4px #0005,0 8px 0 #4d0a0d,0 16px 18px #000a}
+button:not(.c):active{translate:0 6px}
+.panel{box-shadow:inset 0 3px 2px #fff4,inset 0 0 0 4px #0003,0 10px 0 #05262a,0 24px 30px #000b}
+.fan{perspective:500px}
+html{background:#061a22}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,#ffe9a81c,#0000 45%,#000a 100%)}body{overflow-x:hidden}
+
+/* ---- scenery ---- */
+html{background:#0b0a1f}body{background:none}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#bg svg{position:absolute;left:0;top:0;width:100%;height:100%}
+body:after{background:radial-gradient(ellipse at 50% 45%,#0000 45%,#000b 100%)}
+.glow{animation:glow 3s ease-in-out infinite alternate}.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}@keyframes swing{from{rotate:-3deg}to{rotate:3deg}}
+/* ---- wood and felt ---- */
+.table{border-color:#7a3f1c;background:var(--grain),radial-gradient(ellipse at 50% 35%,var(--felt1),var(--felt2) 58%,var(--felt3))}
+.box{background:var(--grain),linear-gradient(165deg,var(--seat1),var(--seat2));border:2px solid #e0a55866;border-radius:24px}
+.panel,.panel+.panel{background:var(--grain),linear-gradient(160deg,var(--seat1),var(--seat2))}
+.nav{background:var(--grain),linear-gradient(#5b2f16,#2a1308)}
+/* ---- cards ---- */
+.c{background:var(--grain),radial-gradient(circle at 50% 42%,#fff 0 22%,#fbf0d2 55%,#e2cb93)}
+.c.cmd{color:#fff;background:var(--grain),radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--k) 65%,#fff),var(--k) 55%,color-mix(in srgb,var(--k) 55%,#000))}
+.c.cmd:before{border-color:#ffe29a;box-shadow:inset 0 0 0 1px #0005,inset 0 0 16px #0008}
+.c.cmd b,.c.cmd i,.c.cmd em{text-shadow:0 2px 2px #000c}
+.c.cmd b{position:absolute;bottom:22px;max-width:62px}
+.c.cmd small{bottom:9px;font-size:8px}
+.c.cmd i+i{display:none}
+.c .art{position:absolute;top:24px;width:36px;height:36px;filter:drop-shadow(0 3px 2px #0009)}
+.back{background:linear-gradient(135deg,#fff5,#0000 40%,#0006),var(--back,#d7372f conic-gradient(from 45deg,#1d4e89 25%,#0000 0 50%,#f2b31b 0 75%,#0000 0) 0 0/22px 22px)}
+.back b{width:50px;height:50px;background:none;box-shadow:0 4px 8px #0009}.back b svg{display:block;width:50px;height:50px}
+.themes .sky{display:block;width:100%;height:62px;border-radius:10px;border:2px solid #1d1a16}
+#app>p{display:table;margin:10px auto;padding:4px 16px;border-radius:30px;background:#000a}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-</head><body><div id="app"></div>
+</head><body><div id="bg"></div><div id="app"></div>
 <script src="engine.js"></script>
 <script>
 const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const AV=['🦊','🐼','🐸','🦉','🐙','🦁','🐧','🐝','🐢'];
+const BACKS=['#d7372f conic-gradient(from 45deg,#1d4e89 25%,#0000 0 50%,#f2b31b 0 75%,#0000 0) 0 0/22px 22px','repeating-linear-gradient(45deg,#1f6f5c 0 8px,#f2b31b 8px 12px)','radial-gradient(#f6ecd2 3px,#0000 4px) 0 0/16px 16px #8a2f5b','repeating-radial-gradient(circle,#1d4e89 0 7px,#7fc8d9 7px 11px)','linear-gradient(90deg,#0006 50%,#0000 0) 0 0/14px 14px #c65a1e','repeating-conic-gradient(#2b2b2b 0 15deg,#c9a227 0 30deg)'];
+let P={coins:40,av:'🦊',back:0,bg:0,own:['a🦊','b0'],name:''};
+try{Object.assign(P,JSON.parse(localStorage.screw||'{}'))}catch{}
+let avs=[],tab='home';
+const save=()=>{try{localStorage.screw=JSON.stringify(P)}catch{}document.body.style.setProperty('--back',BACKS[P.back])};
+save();
+function pick(type,x){
+ const id=type+x;
+ if(!P.own.includes(id)){if(P.coins<20)return alert('محتاج 20 عملة، اكسب ماتشات');P.coins-=20;P.own.push(id)}
+ type==='a'?P.av=AV[x]||x:P.back=x;save();home('look');
+}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let V,mode,me=0,unlocked=-1,names={},ws,seen={};
-const ICON={own:'◉',other:'◎',swap:'⇄',give:'↷',all:'✺',basra:'✕',see:'◈'};
+// ---- art: scenery, card pictures, screw emblem (all drawn here, no image files) ----
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i,(i*.618034)%1,(i*.414214)%1)).join('');
+const lantern=(x,len,sc,d)=>`<g transform="translate(${x} 0) scale(${sc})"><g class="swing" style="animation-delay:${d}s"><path d="M0 0V${len}" stroke="#d9a441" stroke-width="2"/><g transform="translate(0 ${len})"><circle class="glow" cy="34" r="62" fill="url(#halo)"/><path d="M-6 0h12l12 14h-36z" fill="#b97a22"/><path d="M-18 14h36l7 30-12 18h-26l-12-18z" fill="url(#glass)" stroke="#8a5512" stroke-width="3"/><path d="M-7 14l-4 30 5 18M7 14l4 30-5 18M-25 44h50" stroke="#8a5512" stroke-width="2" fill="none"/><path d="M-13 62h26l-6 9h-14z" fill="#b97a22"/><circle cy="78" r="4" fill="#d9a441"/></g></g></g>`;
+const DEFS=`<defs><radialGradient id="halo"><stop stop-color="#ffcf66" stop-opacity=".65"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffb52e"/><stop offset="1" stop-color="#d9531e"/></linearGradient></defs>`;
+const sky=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient><rect width="400" height="860" fill="url(#${id})"/>`;
+const stars=()=>R(70,(i,a,b)=>`<circle ${i%6?'':'class="glow" '}cx="${a*400|0}" cy="${b*430|0}" r="${i%9?1:1.9}" fill="#fff" opacity=".7" style="animation-delay:${-i%5}s"/>`);
+const city=(y,col,seed)=>R(11,(i)=>{const x=i*40-10,h=40+((i*seed)%7)*14;return`<rect x="${x}" y="${y-h}" width="38" height="${h+400}" fill="${col}"/>`+(i%4===1?`<path d="M${x+4} ${y-h}q0-26 15-34q15 8 15 34z" fill="${col}"/><path d="M${x+19} ${y-h-34}v-14" stroke="${col}" stroke-width="3"/>`:i%4===3?`<rect x="${x+14}" y="${y-h-70}" width="10" height="70" fill="${col}"/><path d="M${x+11} ${y-h-70}l8-24 8 24z" fill="${col}"/>`:'')+R(3,j=>(i+j*seed)%3?'':`<rect x="${x+7+j*10}" y="${y-h+16+((i+j)%3)*18}" width="5" height="8" rx="2" fill="#ffd36b" opacity=".85"/>`)});
+const bulbs=y=>`<path d="M-10 ${y}Q100 ${y+55} 200 ${y+8}T410 ${y}" fill="none" stroke="#2a1a10" stroke-width="2"/>`+R(13,i=>{const x=8+i*32,t=(x%200)/200,yy=y+Math.sin(t*Math.PI)*30+6,c=['#ffd65c','#ff6b4a','#5ce0c8','#ff8fc7'][i%4];return`<circle class="glow" cx="${x}" cy="${yy}" r="13" fill="${c}" opacity=".28" style="animation-delay:${-i*.4}s"/><circle cx="${x}" cy="${yy}" r="4.5" fill="${c}"/>`});
+const SCENES=[
+ {name:'ليلة رمضان',view:'0 40 400 260',c:['#2a7268','#0e3b40','#3fbf8c','#17704f','#093c2f'],art:()=>sky('s0','#0b0a2a','#2b1f5c','#7a3b6a')+stars()+`<circle cx="318" cy="120" r="80" fill="url(#halo)"/><path d="M322 80a42 42 0 1 0 26 68a34 34 0 1 1-26-68z" fill="#ffe9a8"/>`+city(690,'#2c1c4e',5)+city(780,'#160f30',3)+lantern(38,70,1,0)+lantern(362,190,.8,-2)+lantern(96,20,.6,-1)},
+ {name:'قهوة بلدي',view:'0 0 400 260',c:['#8a4b2a','#3d1d10','#35a374','#156045','#083526'],art:()=>sky('s1','#5a2a17','#8c4a26','#2a1209')+R(5,i=>`<path d="M${i*100-40} 640V250q0-75 40-96q40 21 40 96v390z" fill="#1c4f57" stroke="#e8b45e" stroke-width="6"/><path d="M${i*100} 165V640M${i*100-40} 300h80M${i*100-40} 390h80M${i*100-40} 480h80" stroke="#e8b45e" stroke-width="2" opacity=".55"/>`)+R(20,i=>`<path d="M${i*22} 640l11 14-11 14-11-14z" fill="#e8b45e"/>`)+`<rect y="672" width="400" height="190" fill="#2a1209"/>`+R(10,i=>R(5,j=>(i+j)%2?'':`<rect x="${i*40}" y="${672+j*38}" width="40" height="38" fill="#c9955a" opacity="${.5-j*.08}"/>`))+bulbs(34)+lantern(60,80,.75,0)+lantern(340,80,.75,-2)},
+ {name:'كورنيش إسكندرية',view:'0 360 400 260',c:['#1f6f8f','#0b3350','#2f9fb4','#14607a','#08344a'],art:()=>sky('s2','#10284f','#5b4d8c','#f08a5d')+stars()+`<circle cx="200" cy="500" r="130" fill="url(#halo)"/><circle cx="200" cy="520" r="52" fill="#ffd27a"/><rect y="520" width="400" height="340" fill="#123a63"/>`+R(34,(i,a,b)=>`<path class="glow" d="M${a*400-20|0} ${530+i*9}h${14+b*46|0}" stroke="${Math.abs(a*400-200)<60?'#ffd27a':'#6fb6d9'}" stroke-width="3" stroke-linecap="round" style="animation-delay:${-i%4}s"/>`)+`<path d="M318 520l8-120h18l8 120z" fill="#1b1538"/><circle class="glow" cx="335" cy="392" r="34" fill="url(#halo)"/><rect x="326" y="384" width="18" height="18" fill="#ffe9a8"/><path d="M40 560q30 16 76 0l-10 18H52zM76 556V500l34 50z" fill="#0b1c36"/>`+bulbs(20)}
+];
+function scene(){
+ const t=SCENES[P.bg]||SCENES[0],st=document.body.style;
+ ['seat1','seat2','felt1','felt2','felt3'].forEach((n,i)=>st.setProperty('--'+n,t.c[i]));
+ st.setProperty('--grain',`url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/></filter><rect width='160' height='160' filter='url(#n)'/></svg>")}")`);
+ $('bg').innerHTML=`<svg viewBox="0 0 400 860" preserveAspectRatio="xMidYMid slice">${DEFS}${t.art()}</svg>`;
+}
+const svg=(b,cls='art')=>`<svg class="${cls}" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const eye='<path d="M3 20q17-22 34 0q-17 22-34 0z"/><circle cx="20" cy="20" r="5" fill="#fff"/>';
+const ART={own:svg(eye),other:svg('<circle cx="17" cy="17" r="11"/><path d="M26 26l10 10"/><circle cx="17" cy="17" r="3" fill="#fff"/>'),
+ swap:svg('<path d="M6 13h27l-7-7M34 27H7l7 7"/>'),give:svg('<rect x="4" y="9" width="17" height="24" rx="3"/><path d="M19 21h17l-7-7m7 7l-7 7"/>'),
+ all:svg(R(8,i=>`<path d="M20 3v7" transform="rotate(${i*45} 20 20)"/>`)+'<circle cx="20" cy="20" r="5" fill="#fff"/>'),
+ basra:svg('<path d="M8 11h24M15 11V6h10v5M11 11l2 24h14l2-24M17 18v10M23 18v10"/>'),see:svg('<g transform="translate(5) scale(.75)">'+eye+'</g><path d="M7 30h24l-5-5M33 36H10l5 4"/>')};
+const screwHead=(c1,c2,cls='')=>`<svg class="${cls}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${c2}"/><circle cx="19" cy="18.5" r="16" fill="${c1}"/><circle cx="20" cy="20" r="13" fill="none" stroke="${c2}" stroke-width="1.5"/><path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8z" fill="${c2}"/><path d="M10 13q4-7 12-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 function face(k,attr='',cls=''){
- if(!k||k==='?')return`<button class="c back ${cls}" ${attr}><b>سكرو</b></button>`;
- const [v,l,col,,cmd]=K[k],icon=k==='g'||k==='r'?'✛':k==='m'?'★':k==='p'?'‼':ICON[cmd]||'';
+ if(!k||k==='?')return`<button class="c back ${cls}" ${attr}><b>${screwHead('#ffd76a','#8a4a06')}</b></button>`;
+ const [v,l,col,,cmd]=K[k],screw=k==='g'||k==='r',special=screw||cmd||k==='m'||k==='p';
+ const art=screw?screwHead('#f4f4f4','#5a5f66','art'):ART[cmd]||'';
  const note=cmd==='own'?'بص في ورقك':cmd==='other'?'بص برّه':'';
- return`<button class="c ${cls}" style="--k:${col}" ${attr}><i>${v}</i><i>${v}</i><em>${icon}</em><b style="font-size:${l.length>4?16:l.length>3?20:36}px">${l}</b><small>${note}</small></button>`;
+ const size=art?(cmd==='own'||cmd==='other'?24:l.length>5?13:l.length>3?15:19):l.length>2?30:46;
+ return`<button class="c ${special?'cmd':''} ${cls}" style="--k:${col}" ${attr}><i>${v}</i><i>${v}</i><em>${k==='m'?'★':k==='p'?'‼':''}</em>${art}<b style="font-size:${size}px">${l}</b><small>${note}</small></button>`;
 }
 const btn=(a,t,c='')=>`<button class="${c}" onclick="go('${a}')">${t}</button>`;
 function draw(){
@@ -55,7 +160,7 @@ function draw(){
  let h=`<div class="top"><b>جولة ${v.round}/${ROUNDS}</b>${mode==='net'?'<span>كود الروم: '+esc(names.code)+'</span>':''}</div><div class="msg">${esc(v.msg)}</div>`;
  const order=v.players.map((_,i)=>(my+1+i)%v.players.length);
  for(const pl of order){const p=v.players[pl];
-  h+=`<div class="box ${v.turn===pl&&v.phase==='play'?'on':''}"><div class="name">${v.turn===pl&&v.phase==='play'?'':''}${esc(p.name)}${pl===my?' (انت)':''}${v.caller===pl?'':''}<span class="chip">${p.total} نقطة${v.phase==='end'?' (+'+p.add+')':''}</span></div><div class="row">${p.h.map((k,i)=>face(k,`onclick="go('card',${pl},${i})"`,pl===my&&v.sel===i?'sel':'')).join('')}</div></div>`;
+  h+=`<div class="box ${v.turn===pl&&v.phase==='play'?'on':''}"><div class="name"><span>${esc(avs[pl]||'')}</span>${esc(p.name)}${pl===my?' (انت)':''}${v.caller===pl?'':''}<span class="chip">${p.total} نقطة${v.phase==='end'?' (+'+p.add+')':''}</span></div><div class="row">${p.h.map((k,i)=>face(k,`onclick="go('card',${pl},${i})"`,pl===my&&v.sel===i?'sel':'')).join('')}</div></div>`;
   if(pl===order[order.length-2]||order.length<2){
    h+=`<div class="row table"><div>${face(null,`onclick="go('draw')"`)}<div>السحب (${v.left})</div></div><div>${v.top?face(v.top,`onclick="go('take')"`):''}<div>الأرض</div></div>${v.held?`<div>${face(v.held)}<div>المسحوبة</div></div>`:''}</div>`;
   }
@@ -72,9 +177,15 @@ function draw(){
  app.innerHTML=h;
 }
 const logo=()=>`<div class="fan">${['m','kd','g'].map((k,i)=>face(k,'tabindex="-1"').replace('style="',`style="--r:${(i-1)*14}deg;`)).join('')}</div><h1>سكرو</h1>`;
-function home(){
- app.innerHTML=`${logo()}<div class="panel"><h3>تليفون واحد</h3><textarea id="ns" rows="4" placeholder="اسم كل لاعب في سطر (من 2 لـ 6)">لاعب 1\nلاعب 2</textarea><button onclick="local()">ابدأ اللعب</button></div>
- <div class="panel"><h3>أونلاين بكود الروم</h3><input id="nm" placeholder="اسمك" maxlength="12"><button onclick="create()">اعمل روم</button><input id="cd" placeholder="كود الروم" inputmode="numeric"><button class="alt" onclick="join()">ادخل الروم</button></div>`;
+function home(t=tab){
+ tab=t;
+ const top=`<div class="me"><span class="av">${esc(P.av)}</span><b>${esc(P.name||'لاعب')}</b><span>🪙 ${P.coins}</span></div>`;
+ const item=(type,x,key,inner,on)=>`<button class="${on?'pick':''}" onclick="pick('${type}',${x})">${inner}${on?'✓':P.own.includes(type+key)?'اختار':'🪙 20'}</button>`;
+ const body=tab==='look'
+  ?`<div class="panel"><h3>الخلفية</h3><div class="grid themes">${SCENES.map((t,i)=>`<button class="${P.bg===i?'pick':''}" onclick="P.bg=${i};save();scene();home('look')"><svg class="sky" viewBox="${t.view}" preserveAspectRatio="xMidYMid slice">${DEFS}${t.art()}</svg>${t.name}</button>`).join('')}</div></div><div class="panel"><h3>شخصيتك</h3><div class="grid">${AV.map((a,i)=>item('a',`'${a}'`,a,`<span>${a}</span>`,P.av===a)).join('')}</div></div><div class="panel"><h3>ضهر الكروت</h3><div class="grid">${BACKS.map((c,i)=>item('b',i,i,`<u style="background:${c}"></u>`,P.back===i)).join('')}</div></div>`
+  :`${logo()}<div class="panel"><h3>تليفون واحد</h3><textarea id="ns" rows="4" placeholder="اسم كل لاعب في سطر (من 2 لـ 6)">${esc(P.name||'لاعب 1')}\nلاعب 2</textarea><button onclick="local()">العب</button></div>
+ <div class="panel"><h3>العب مع صحابك أونلاين</h3><input id="nm" placeholder="اسمك" maxlength="12" value="${esc(P.name)}" oninput="P.name=this.value;save()"><button onclick="create()">اعمل روم</button><input id="cd" placeholder="كود الروم" inputmode="numeric"><button class="alt" onclick="join()">ادخل الروم</button></div>`;
+ app.innerHTML=top+body+`<div class="nav"><button class="${tab==='home'?'':'alt'}" onclick="home('home')">🏠 الرئيسية</button><button class="${tab==='look'?'':'alt'}" onclick="home('look')">🎨 شكلك</button></div>`;
 }
 
 // animate only what changed since the last render
@@ -87,6 +198,7 @@ function paint(){
  const add=(cls,text,css)=>{const d=document.createElement('div');d.className=cls;d.textContent=text;d.style.cssText=css;document.body.append(d);setTimeout(()=>d.remove(),2800)};
  if(V.caller!==null&&seen.caller===null){add('shout','سكرو!','');navigator.vibrate?.(200)}
  if(V.phase==='end'&&seen.phase!=='end')for(let n=0;n<50;n++)add('bit','',`left:${Math.random()*100}%;background:${['#d7372f','#f2b31b','#f6ecd2','#1d4e89'][n%4]};animation-delay:${Math.random()}s`);
+ if(V.phase==='end'&&seen.phase!=='end'&&V.round===ROUNDS){const won=mode!=='net'||V.players[V.me].total===Math.min(...V.players.map(p=>p.total));if(won){P.coins+=mode==='net'?30:10;save()}}
  seen={round:V.round,cards:now,top:V.top,caller:V.caller,phase:V.phase};
 }
 function refresh(){
@@ -102,22 +214,26 @@ function go(a,pl,i){
 function local(){
  const n=$('ns').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
  if(n.length<2)return alert('لازم لاعبين على الأقل');
- mode='local';unlocked=-1;seen={};newGame(n);refresh();
+ mode='local';avs=n.map((_,i)=>i?AV[(AV.indexOf(P.av)+i)%AV.length]:P.av);unlocked=-1;seen={};newGame(n);refresh();
 }
 function connect(first){
  ws=new WebSocket(location.origin.replace('http','ws'));
  ws.onopen=()=>ws.send(JSON.stringify(first));
  ws.onmessage=e=>{const d=JSON.parse(e.data);
   if(d.error){alert(d.error);mode='';ws.close();return home()}
-  mode='net';names={code:d.code};
+  mode='net';names={code:d.code};avs=d.avs;
   if(d.view){V=d.view;return paint()}
-  app.innerHTML=`<h1>${d.code}</h1><p>ابعت الكود لصحابك</p><div class="panel">${d.lobby.map(esc).join('<br>')}</div>`+(d.owner?`<button onclick="ws.send('{&quot;t&quot;:&quot;start&quot;}')">ابدأ اللعب</button>`:'<p>مستنيين صاحب الروم…</p>');
-  first={t:'join',code:d.code,name:d.you};
+  app.innerHTML=`<h1>${d.code}</h1><p>ابعت الكود لصحابك</p><div class="panel">${d.lobby.map((n,i)=>esc(d.avs[i]+' '+n)).join('<br>')}</div>`+(d.owner?`<button onclick="ws.send('{&quot;t&quot;:&quot;start&quot;}')">ابدأ اللعب</button>`:'<p>مستنيين صاحب الروم…</p>');
+  first={t:'join',code:d.code,name:d.you,av:P.av};
  };
  ws.onclose=()=>{if(mode==='net')setTimeout(()=>connect(first),1500)};
 }
 const myName=()=>$('nm').value.trim()||'لاعب';
-const create=()=>connect({t:'create',name:myName()});
-const join=()=>connect({t:'join',name:myName(),code:$('cd').value.trim()});
-home();
+const create=()=>connect({t:'create',name:myName(),av:P.av});
+const join=()=>connect({t:'join',name:myName(),av:P.av,code:$('cd').value.trim()});
+// depth: the table tilts with the phone or the finger
+const tilt=(x,y)=>{const c=v=>Math.max(-1,Math.min(1,v));document.body.style.setProperty('--ry',c(x)*9+'deg');document.body.style.setProperty('--rx',c(y)*6+'deg')};
+addEventListener('pointermove',e=>tilt(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2));
+addEventListener('deviceorientation',e=>{if(e.gamma!=null)tilt(e.gamma/30,(e.beta-45)/30)});
+scene();home();
 </script></body></html>
